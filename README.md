@@ -1,97 +1,127 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native App Setup and Running Guide
 
-# Getting Started
+This guide documents all the steps needed to set up and run a React Native app without using Expo. These steps ensure a seamless setup on macOS.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Prerequisites
 
-## Step 1: Start Metro
+### Tools Required
+1. **Node.js** and **npm**:
+   - Install from [Node.js official website](https://nodejs.org/).
+   - Verify installation:
+     ```bash
+     node -v
+     npm -v
+     ```
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+2. **Ruby** (Version >= 2.7):
+   - Install or update Ruby using Homebrew:
+     ```bash
+     brew install ruby
+     ```
+   - Verify installation:
+     ```bash
+     ruby -v
+     ```
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+3. **CocoaPods**:
+   - Install CocoaPods:
+     ```bash
+     sudo gem install cocoapods
+     ```
+   - If `pod` is not found, add CocoaPods to your PATH:
+     ```bash
+     export PATH="/opt/homebrew/lib/ruby/gems/3.x.x/bin:$PATH"
+     echo 'export PATH="/opt/homebrew/lib/ruby/gems/3.x.x/bin:$PATH"' >> ~/.zshrc
+     source ~/.zshrc
+     ```
+   - Verify installation:
+     ```bash
+     pod --version
+     ```
 
-```sh
-# Using npm
-npm start
+4. **Android Studio** (for Android development):
+   - Download from [here](https://developer.android.com/studio) and install.
 
-# OR using Yarn
-yarn start
+5. **Xcode** (for iOS development):
+   - Install from the Mac App Store.
+   - Install command line tools:
+     ```bash
+     sudo xcode-select --install
+     ```
+
+## Creating a React Native App
+
+### 1. Initialize the Project
+Use the React Native CLI to create your app:
+```bash
+npx @react-native-community/cli init RNProjectA
+```
+This creates a new folder named `RNProjectA` with your project files.
+
+### 2. Navigate to the Project
+```bash
+cd RNProjectA
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+### 3. Install iOS Dependencies
+Navigate to the `ios` folder and install dependencies using CocoaPods:
+```bash
+cd ios
+pod install
+cd ..
 ```
 
-### iOS
+### 4. Run the App
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+#### For iOS:
+Run the app on the iOS simulator:
+```bash
+npx react-native run-ios
 ```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
+#### For Android:
+Ensure an emulator is running (or a physical device is connected) and run:
+```bash
+npx react-native run-android
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Common Issues and Fixes
 
-```sh
-# Using npm
-npm run ios
+### Issue 1: `pod` Command Not Found
+- Ensure CocoaPods is installed and in your PATH.
+- Reinstall CocoaPods:
+  ```bash
+  sudo gem uninstall cocoapods
+  sudo gem install cocoapods --user-install
+  ```
 
-# OR using Yarn
-yarn ios
-```
+### Issue 2: Xcode Build Errors
+- Open the `.xcworkspace` file in Xcode:
+  ```bash
+  open ios/RNProjectA.xcworkspace
+  ```
+- Select an iPhone simulator and press **Cmd + B** to build.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Issue 3: Dependency Cache Problems
+- Reset Metro Bundler cache and build:
+  ```bash
+  npx react-native start --reset-cache
+  npx react-native run-ios
+  ```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Issue 4: Android Emulator Not Found
+- Open **Android Studio**, start an emulator, then retry:
+  ```bash
+  npx react-native run-android
+  ```
 
-## Step 3: Modify your app
+## Next Steps
+- Open `App.tsx` to start modifying your app.
+- Changes will reflect on save if the app is running.
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Screenshot of the Working App
+![Working App Screenshot](Screenshot 2025-02-10 at 11.17.36 AM.png)
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This is what the default app should look like when running successfully on an iPhone simulator.
